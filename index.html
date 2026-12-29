@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adnan Sami — Android Apps &amp; 2D Games</title>
+  <style>
+    :root {
+      --bg: #060913;
+      --panel: rgba(255, 255, 255, 0.05);
+      --panel-hover: rgba(255, 255, 255, 0.08);
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --cyan: #22d3ee;
+      --violet: #8b5cf6;
+      --emerald: #34d399;
+      --amber: #facc15;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      min-height: 100vh;
+      color: var(--text);
+      background: radial-gradient(circle at 50% -10%, #17223b 0%, var(--bg) 62%);
+      padding: 28px 16px 64px;
+    }
+    .wrap { max-width: 1020px; margin: 0 auto; }
+
+    /* Hero */
+    .hero {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;
+      padding: 24px; border-radius: 22px; background: var(--panel); border: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+    .hero h1 { font-size: 26px; letter-spacing: 0.4px; }
+    .hero p { color: var(--muted); margin-top: 6px; font-size: 14px; }
+    .hero-badges { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      padding: 7px 13px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: 0.6px;
+      color: var(--emerald); background: rgba(52, 211, 153, 0.12); border: 1px solid rgba(52, 211, 153, 0.35);
+    }
+    .pill-alt {
+      color: var(--cyan); background: rgba(34, 211, 238, 0.10); border-color: rgba(34, 211, 238, 0.35);
+    }
+
+    /* Controls: Search + Filter Tabs */
+    .controls {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+      margin-bottom: 20px;
+    }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tab {
+      background: var(--panel); color: var(--muted); border: 1px solid var(--border);
+      padding: 9px 16px; border-radius: 12px; font-size: 13px; font-weight: 600; cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .tab:hover { color: var(--text); background: var(--panel-hover); }
+    .tab.active {
+      color: #fff; border-color: transparent;
+      background: linear-gradient(90deg, var(--cyan), var(--violet));
+    }
+    .search-box {
+      flex: 1; min-width: 220px; max-width: 320px;
+      background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px 14px; color: var(--text); font-size: 13px; outline: none;
+    }
+    .search-box::placeholder { color: var(--muted); }
+    .search-box:focus { border-color: var(--cyan); }
+
+    /* Cards Grid */
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 20px;
+      padding: 20px; display: flex; flex-direction: column; gap: 14px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .card:hover { transform: translateY(-3px); border-color: rgba(34, 211, 238, 0.35); }
+    .card.hidden { display: none; }
+
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .cat-tag {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.8px; color: var(--cyan);
+      text-transform: uppercase;
+    }
+    .spec-badges { display: flex; gap: 6px; }
+    .badge {
+      font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 8px;
+      background: rgba(255, 255, 255, 0.07); color: #cbd5e1; border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .badge-ver { color: var(--amber); background: rgba(250, 204, 21, 0.10); border-color: rgba(250, 204, 21, 0.28); }
+
+    .title-row { display: flex; align-items: center; gap: 12px; }
+    .app-icon {
+      width: 44px; height: 44px; border-radius: 13px; flex-shrink: 0;
+      display: grid; place-items: center; font-weight: 800; font-size: 16px; color: #fff;
+      background: linear-gradient(135deg, var(--cyan), var(--violet));
+      box-shadow: 0 8px 20px rgba(139, 92, 246, 0.3);
+    }
+    .card h2 { font-size: 19px; line-height: 1.2; }
+    .pkg { font-size: 11px; color: var(--muted); font-family: ui-monospace, monospace; margin-top: 2px; }
+    .card p { color: var(--muted); font-size: 13px; line-height: 1.55; flex: 1; }
+
+    /* Download Block */
+    .dl-box { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+    .btn-primary {
+      display: flex; justify-content: center; align-items: center; gap: 8px;
+      text-decoration: none; font-weight: 700; font-size: 14px;
+      color: #fff; padding: 12px 14px; border-radius: 13px;
+      background: linear-gradient(90deg, var(--cyan), var(--violet));
+      box-shadow: 0 8px 22px rgba(34, 211, 238, 0.22);
+      transition: opacity 0.2s ease;
+    }
+    .btn-primary:hover { opacity: 0.92; }
+    .mirror-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 8px 12px; border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 12px; color: var(--muted);
+    }
+    .mirror-row a { color: var(--cyan); text-decoration: none; font-weight: 700; }
+    .mirror-row a:hover { text-decoration: underline; }
+
+    .empty-msg {
+      display: none; text-align: center; padding: 36px 16px; color: var(--muted);
+      background: var(--panel); border: 1px solid var(--border); border-radius: 18px;
+    }
+
+    .footer-note {
+      margin-top: 26px; padding: 16px 18px; border-radius: 16px;
+      background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border);
+      color: var(--muted); font-size: 12px; line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div>
+        <h1>Adnan Sami — App &amp; Game Hub</h1>
+        <p>Flutter &amp; Dart Android Releases • Direct Server Builds + Pixeldrain Mirrors</p>
+      </div>
+      <div class="hero-badges">
+        <span class="pill">ANDROID 8.0+</span>
+        <span class="pill pill-alt">DIRECT APK</span>
+      </div>
+    </section>
+
+    <section class="controls">
+      <div class="tabs" id="filterTabs">
+        <button class="tab active" data-filter="all">All Releases</button>
+        <button class="tab" data-filter="game">2D Games</button>
+        <button class="tab" data-filter="utility">Utilities</button>
+      </div>
+      <input
+        type="text"
+        id="searchInput"
+        class="search-box"
+        placeholder="Search app, package, or feature..."
+      />
+    </section>
+
+    <section class="grid" id="appGrid">
+      <!-- 1. Prism Junction -->
+      <article class="card" data-category="game" data-keywords="prism junction puzzle laser mirror game com.dhanu.prismjunction">
+        <div class="card-top">
+          <span class="cat-tag">2D Puzzle Game</span>
+          <div class="spec-badges">
+            <span class="badge badge-ver">v1.0.0</span>
+            <span class="badge">~18 MB</span>
+          </div>
+        </div>
+        <div class="title-row">
+          <div class="app-icon">PJ</div>
+          <div>
+            <h2>Prism Junction</h2>
+            <div class="pkg">com.dhanu.prismjunction</div>
+          </div>
+        </div>
+        <p>Optical laser-routing puzzle with 300+ sawtooth stages, Cyan + Yellow color mixing, and rewarded hints.</p>
+        <div class="dl-box">
+          <a class="btn-primary" href="https://your-server.example/prism_junction_v1.0.0.apk" download>
+            ⬇ Download via Server
+          </a>
+          <div class="mirror-row">
+            <span>Fast Mirror</span>
+            <a href="https://pixeldrain.com/u/REPLACE_PRISM_ID" target="_blank" rel="noopener">Pixeldrain Link ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2. TikDown -->
+      <article class="card" data-category="utility" data-keywords="tikdown video downloader mp3 utility android">
+        <div class="card-top">
+          <span class="cat-tag">Media Utility</span>
+          <div class="spec-badges">
+            <span class="badge badge-ver">v1.2.0</span>
+            <span class="badge">~21 MB</span>
+          </div>
+        </div>
+        <div class="title-row">
+          <div class="app-icon" style="background: linear-gradient(135deg, #06b6d4, #ec4899);">TD</div>
+          <div>
+            <h2>TikDown</h2>
+            <div class="pkg">com.dhanu.tikdown</div>
+          </div>
+        </div>
+        <p>Dark-mode video and MP3 saver with auto-link detection, preview cards, and offline download history.</p>
+        <div class="dl-box">
+          <a class="btn-primary" href="https://your-server.example/tikdown_v1.2.0.apk" download>
+            ⬇ Download via Server
+          </a>
+          <div class="mirror-row">
+            <span>Fast Mirror</span>
+            <a href="https://pixeldrain.com/u/REPLACE_TIKDOWN_ID" target="_blank" rel="noopener">Pixeldrain Link ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3. Bridge Bell -->
+      <article class="card" data-category="utility" data-keywords="bridge bell notification sync firebase utility">
+        <div class="card-top">
+          <span class="cat-tag">Sync Tool</span>
+          <div class="spec-badges">
+            <span class="badge badge-ver">v1.0.4</span>
+            <span class="badge">~16 MB</span>
+          </div>
+        </div>
+        <div class="title-row">
+          <div class="app-icon" style="background: linear-gradient(135deg, #10b981, #3b82f6);">BB</div>
+          <div>
+            <h2>Bridge Bell</h2>
+            <div class="pkg">com.dhanu.bridgebell</div>
+          </div>
+        </div>
+        <p>Real-time cross-device notification relay powered by Firebase for multi-phone setups.</p>
+        <div class="dl-box">
+          <a class="btn-primary" href="https://your-server.example/bridge_bell_v1.0.4.apk" download>
+            ⬇ Download via Server
+          </a>
+          <div class="mirror-row">
+            <span>Fast Mirror</span>
+            <a href="https://pixeldrain.com/u/REPLACE_BRIDGE_ID" target="_blank" rel="noopener">Pixeldrain Link ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4. King Pro / Game Hub -->
+      <article class="card" data-category="game" data-keywords="king pro game hub arcade side flip dice duel">
+        <div class="card-top">
+          <span class="cat-tag">Arcade Hub</span>
+          <div class="spec-badges">
+            <span class="badge badge-ver">v2.0.1</span>
+            <span class="badge">~24 MB</span>
+          </div>
+        </div>
+        <div class="title-row">
+          <div class="app-icon" style="background: linear-gradient(135deg, #f59e0b, #ef4444);">KP</div>
+          <div>
+            <h2>King Pro Arcade</h2>
+            <div class="pkg">com.trygames.earnmoney</div>
+          </div>
+        </div>
+        <p>Multi-mini-game Flutter collection featuring Side Flip, Digit Dash, Color Clash, and Dice Duel.</p>
+        <div class="dl-box">
+          <a class="btn-primary" href="https://your-server.example/king_pro_v2.0.1.apk" download>
+            ⬇ Download via Server
+          </a>
+          <div class="mirror-row">
+            <span>Fast Mirror</span>
+            <a href="https://pixeldrain.com/u/REPLACE_KINGPRO_ID" target="_blank" rel="noopener">Pixeldrain Link ↗</a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <div class="empty-msg" id="emptyMsg">No matching app found. Try clearing your search filter.</div>
+
+    <div class="footer-note">
+      <strong>Install Note:</strong> Enable <em>Install unknown apps</em> in Android Settings if installing directly via APK. Always verify the package name and version badge before updating.
+    </div>
+  </div>
+
+  <script>
+    const tabs = document.querySelectorAll('.tab');
+    const cards = document.querySelectorAll('.card');
+    const searchInput = document.getElementById('searchInput');
+    const emptyMsg = document.getElementById('emptyMsg');
+    let activeFilter = 'all';
+
+    function applyFilters() {
+      const q = searchInput.value.trim().toLowerCase();
+      let visibleCount = 0;
+
+      cards.forEach((card) => {
+        const cat = card.dataset.category;
+        const text = (card.innerText + ' ' + (card.dataset.keywords || '')).toLowerCase();
+        const matchesCat = activeFilter === 'all' || cat === activeFilter;
+        const matchesQuery = !q || text.includes(q);
+
+        if (matchesCat && matchesQuery) {
+          card.classList.remove('hidden');
+          visibleCount++;
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+
+      emptyMsg.style.display = visibleCount === 0 ? 'block' : 'none';
+    }
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        tabs.forEach((t) => t.classList.remove('active'));
+        tab.classList.add('active');
+        activeFilter = tab.dataset.filter;
+        applyFilters();
+      });
+    });
+
+    searchInput.addEventListener('input', applyFilters);
+  </script>
+</body>
+</html>
